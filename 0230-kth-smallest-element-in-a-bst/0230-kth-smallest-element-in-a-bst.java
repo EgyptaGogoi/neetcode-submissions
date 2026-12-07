@@ -14,26 +14,28 @@
  * }
  */
 class Solution {
-    public int kthSmallest(TreeNode root, int k) {
-        Stack<TreeNode> stack = new Stack<>();
-        TreeNode curr = root;
-        stack.push(curr);
-        while(!stack.isEmpty() || curr != null){
-            
-            while(curr != null){
-                stack.push(curr);
-                curr = curr.left;
-            }
+    int ans = -1;
+    int count = 0;
+    
+    public void inorder(TreeNode root, int k){
+         if(root == null)
+            return ;
+        
+        inorder(root.left, k);
 
-            curr = stack.pop();
-            k--;
+        count++;
 
-            if(k==0)
-                return curr.val;
-
-            curr = curr.right;
+        if(count==k){
+            ans = root.val;
+            return ;
         }
-        return -1;
+    
+        inorder(root.right, k);
+    }
+
+    public int kthSmallest(TreeNode root, int k) {
+        inorder(root, k);
+        return ans;
     }
 }
 
